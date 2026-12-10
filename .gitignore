@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & Tests
+dist/
+coverage/
+
+# Environment & Logs
+.env
+*.log
+
+# OS & Editor
+.DS_Store
+.vscode/
+
+# AI agent folders
+.agents/
+.claude/
+.cursor/
+.devin/
