@@ -67,6 +67,17 @@ The API will be available at `http://localhost:3333`.
 ### Health Check
 - **GET** `/api/v1/health` — Checks the application status and PostgreSQL database connection.
 
+### Trips
+- **POST** `/api/v1/trips` — Creates a new trip, enriching it with country metadata (ISO code, region, currency), geographic coordinates, hemisphere, and season.
+
+  **Request Body:**
+  ```json
+  {
+    "destination": "Rio de Janeiro",
+    "country": "Brazil",
+    "startDate": "2027-07-15",
+    "endDate": "2027-07-22"
+  }
 ## Useful Scripts
 
 | Command | Description |
