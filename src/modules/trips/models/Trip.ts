@@ -14,4 +14,5 @@ export interface Trip {
   startDate: Date;
   endDate: Date;
   createdAt: Date;
+  updatedAt: Date;
 }

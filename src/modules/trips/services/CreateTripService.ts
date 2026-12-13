@@ -1,12 +1,10 @@
-import { v4 as uuidv4 } from 'uuid';
 import { AppError } from '../../../middlewares/errorHandler.js';
 import { CountryProvider } from '../../../shared/providers/CountryProvider.js';
 import { GeolocationProvider } from '../../../shared/providers/GeolocationProvider.js';
 import { SeasonCalculator } from '../../../shared/providers/SeasonCalculator.js';
-import { CreateTripDTO } from '../dtos/CreateTripDTO.js';
+import { CreateTripDTO } from '../dtos/TripDTOs.js';
 import { Trip } from '../models/Trip.js';
-import { ITripRepository } from '../repositories/InMemoryTripRepository.js';
-import { count } from 'node:console';
+import { ITripRepository } from '../interfaces/ITripRepository.js';
 
 export class CreateTripService {
   constructor(
@@ -40,8 +38,7 @@ export class CreateTripService {
     );
     const { hemisphere, season } = SeasonCalculator.calculate(start, geoInfo.latitude);
 
-    const trip: Trip = {
-      id: uuidv4(),
+    const trip: Omit<Trip, 'id' | 'createdAt' | 'updatedAt'> = {
       destination: geoInfo.resolvedName,
       country: CountryInfo.name,
       countryCode: CountryInfo.code,
@@ -53,7 +50,6 @@ export class CreateTripService {
       season,
       startDate: start,
       endDate: end,
-      createdAt: new Date(),
     };
 
     return this.tripRepository.create(trip);

@@ -12,3 +12,37 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum Hemisphere {
+  NORTH
+  SOUTH
+}
+
+enum Season {
+  SUMMER
+  AUTUMN
+  WINTER
+  SPRING
+}
+
+model Trip {
+  id String @id @default(uuid())
+  destination String
+  country String
+  countryCode String
+  region String
+  currency String
+  latitude Float
+  longitude Float
+  hemisphere Hemisphere
+  season Season
+  startDate DateTime @map("start_date")
+  endDate DateTime @map("end_date")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([countryCode])
+  @@index([season])
+  @@index([startDate])
+  @@map("trips")
+}

@@ -2,21 +2,31 @@ import { Router } from 'express';
 import { CountryProvider } from '../../../shared/providers/CountryProvider.js';
 import { GeolocationProvider } from '../../../shared/providers/GeolocationProvider.js';
 import { TripController } from '../controllers/TripController.js';
-import { InMemoryTripRepository } from '../repositories/InMemoryTripRepository.js';
 import { CreateTripService } from '../services/CreateTripService.js';
+import { ListTripsService } from '../services/ListTripsService.js';
+import { GetTripByIDService } from '../services/GetTripByIDService.js';
+import { UpdateTripService } from '../services/UpdateTripService.js';
+import { DeleteTripService } from '../services/DeleteTripService.js';
+import { PrismaTripRepository } from '../repositories/PrismaTripRepository.js';
 
 const tripRoutes = Router();
 
-const tripRepository = new InMemoryTripRepository();
+const tripRepository = new PrismaTripRepository();
 const countryProvider = new CountryProvider();
 const geolocationProvider = new GeolocationProvider();
-const createTripService = new CreateTripService(
-  tripRepository,
-  countryProvider,
-  geolocationProvider,
+
+const tripController = new TripController(
+  new CreateTripService(tripRepository, countryProvider, geolocationProvider),
+  new DeleteTripService(tripRepository),
+  new GetTripByIDService(tripRepository),
+  new ListTripsService(tripRepository),
+  new UpdateTripService(tripRepository, countryProvider, geolocationProvider),
 );
-const tripController = new TripController(createTripService);
 
 tripRoutes.post('/trips', tripController.create);
+tripRoutes.get('/trips', tripController.list);
+tripRoutes.get('/trips/:id', tripController.getById);
+tripRoutes.patch('/trips/:id', tripController.update);
+tripRoutes.delete('/trips/:id', tripController.delete);
 
 export { tripRoutes };
