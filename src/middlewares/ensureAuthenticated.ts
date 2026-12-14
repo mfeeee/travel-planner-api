@@ -25,6 +25,9 @@ export function ensureAuthenticated(req: Request, res: Response, next: NextFunct
   }
 
   const token = authHeader.slice(7).trim();
+  if (!token) {
+    throw new AppError('JWT token is missing', 401);
+  }
 
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET) as JwtPayload;
@@ -36,6 +39,9 @@ export function ensureAuthenticated(req: Request, res: Response, next: NextFunct
     req.user = { id: decoded.sub };
     next();
   } catch (e) {
-    next(e);
+    if (e instanceof AppError) {
+      throw e;
+    }
+    throw new AppError('Invalid JWT token', 401);
   }
 }

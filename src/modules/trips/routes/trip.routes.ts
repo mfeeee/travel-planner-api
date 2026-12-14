@@ -25,8 +25,8 @@ const tripController = new TripController(
 );
 
 tripRoutes.post('/trips', ensureAuthenticated, tripController.create);
-tripRoutes.get('/trips', tripController.list);
-tripRoutes.get('/trips/:id', tripController.getById);
+tripRoutes.get('/trips', ensureAuthenticated, tripController.list);
+tripRoutes.get('/trips/:id', ensureAuthenticated, tripController.getById);
 tripRoutes.patch('/trips/:id', ensureAuthenticated, tripController.update);
 tripRoutes.delete('/trips/:id', ensureAuthenticated, tripController.delete);
 
