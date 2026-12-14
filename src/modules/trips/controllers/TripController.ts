@@ -51,7 +51,7 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      const trip = await this.createTripService.execute(parsed.data);
+      const trip = await this.createTripService.execute(req.user!.id, parsed.data);
       res.status(201).json(trip);
     } catch (e) {
       next(e);

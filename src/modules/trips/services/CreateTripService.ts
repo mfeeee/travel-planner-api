@@ -13,7 +13,7 @@ export class CreateTripService {
     private geolocationProvider: GeolocationProvider,
   ) {}
 
-  async execute(data: CreateTripDTO): Promise<Trip> {
+  async execute(userId: string, data: CreateTripDTO): Promise<Trip> {
     const start = new Date(data.startDate);
     const end = new Date(data.endDate);
     const today = new Date();
@@ -39,6 +39,7 @@ export class CreateTripService {
     const { hemisphere, season } = SeasonCalculator.calculate(start, geoInfo.latitude);
 
     const trip: Omit<Trip, 'id' | 'createdAt' | 'updatedAt'> = {
+      userId,
       destination: geoInfo.resolvedName,
       country: CountryInfo.name,
       countryCode: CountryInfo.code,
