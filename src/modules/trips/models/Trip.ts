@@ -2,6 +2,7 @@ import { Hemisphere, Season } from '../enums/Season.js';
 
 export interface Trip {
   id: string;
+  userId: string;
   destination: string;
   country: string;
   countryCode: string;

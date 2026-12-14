@@ -51,7 +51,7 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      const trip = await this.createTripService.execute(parsed.data);
+      const trip = await this.createTripService.execute(req.user!.id, parsed.data);
       res.status(201).json(trip);
     } catch (e) {
       next(e);
@@ -66,7 +66,7 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      const result = await this.listTripsService.execute(parsed.data);
+      const result = await this.listTripsService.execute(req.user!.id, parsed.data);
       res.status(200).json(result);
     } catch (e) {
       next(e);
@@ -81,7 +81,7 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      const trip = await this.getTripByIDService.execute(parsed.data.id);
+      const trip = await this.getTripByIDService.execute(req.user!.id, parsed.data.id);
       res.status(200).json(trip);
     } catch (e) {
       next(e);
@@ -102,7 +102,11 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      const trip = await this.updateTripService.execute(idParsed.data.id, bodyParsed.data);
+      const trip = await this.updateTripService.execute(
+        req.user!.id,
+        idParsed.data.id,
+        bodyParsed.data,
+      );
       res.status(200).json(trip);
     } catch (e) {
       next(e);
@@ -117,7 +121,7 @@ export class TripController {
         throw new AppError(message, 400);
       }
 
-      await this.deleteTripService.execute(parsed.data.id);
+      await this.deleteTripService.execute(req.user!.id, parsed.data.id);
       res.status(204).send();
     } catch (e) {
       next(e);

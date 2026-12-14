@@ -8,6 +8,7 @@ import { GetTripByIDService } from '../services/GetTripByIDService.js';
 import { UpdateTripService } from '../services/UpdateTripService.js';
 import { DeleteTripService } from '../services/DeleteTripService.js';
 import { PrismaTripRepository } from '../repositories/PrismaTripRepository.js';
+import { ensureAuthenticated } from '../../../middlewares/ensureAuthenticated.js';
 
 const tripRoutes = Router();
 
@@ -23,10 +24,10 @@ const tripController = new TripController(
   new UpdateTripService(tripRepository, countryProvider, geolocationProvider),
 );
 
-tripRoutes.post('/trips', tripController.create);
-tripRoutes.get('/trips', tripController.list);
-tripRoutes.get('/trips/:id', tripController.getById);
-tripRoutes.patch('/trips/:id', tripController.update);
-tripRoutes.delete('/trips/:id', tripController.delete);
+tripRoutes.post('/trips', ensureAuthenticated, tripController.create);
+tripRoutes.get('/trips', ensureAuthenticated, tripController.list);
+tripRoutes.get('/trips/:id', ensureAuthenticated, tripController.getById);
+tripRoutes.patch('/trips/:id', ensureAuthenticated, tripController.update);
+tripRoutes.delete('/trips/:id', ensureAuthenticated, tripController.delete);
 
 export { tripRoutes };

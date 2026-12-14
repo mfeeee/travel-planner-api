@@ -13,11 +13,15 @@ export class UpdateTripService {
     private geolocationProvider: GeolocationProvider,
   ) {}
 
-  async execute(id: string, data: UpdateTripDTO): Promise<Trip> {
+  async execute(userId: string, id: string, data: UpdateTripDTO): Promise<Trip> {
     const existingTrip = await this.tripRepository.findById(id);
 
     if (!existingTrip) {
       throw new AppError('Trip not found', 404);
+    }
+
+    if (existingTrip.userId !== userId) {
+      throw new AppError('Unauthorized access to this trip', 403);
     }
 
     const startDate = data.startDate ? new Date(data.startDate) : existingTrip.startDate;

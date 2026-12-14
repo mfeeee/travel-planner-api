@@ -15,15 +15,17 @@ export class PrismaTripRepository implements ITripRepository {
     return this.toDomain(trip);
   }
 
-  async list(query: ListTripsDTO): Promise<PaginatedTripsDTO> {
+  async list(userId: string, query: ListTripsDTO): Promise<PaginatedTripsDTO> {
     const page = Math.max(query.page ?? 1, 1);
     const limit = Math.min(100, Math.max(1, query.limit ?? 10));
     const skip = (page - 1) * limit;
 
-    const where: Prisma.TripWhereInput = {};
+    const where: Prisma.TripWhereInput = {
+      userId,
+    };
 
     if (query.countryCode) {
-      where.countryCode = query.countryCode;
+      where.countryCode = query.countryCode.toUpperCase();
     }
 
     if (query.season) {
