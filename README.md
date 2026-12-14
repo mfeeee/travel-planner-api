@@ -74,8 +74,39 @@ The API will be available at `http://localhost:3333`.
 ### Health Check
 - **GET** `/api/v1/health` — Checks the application status and PostgreSQL database connection.
 
+### Authentication
+- **POST** `/api/v1/auth/register` — Registers a new user account with a securely hashed password.
+
+  **Request Body:**
+  ```json
+  {
+    "name": "Mafe Costa",
+    "email": "mafe@example.com",
+    "password": "Password123"
+  }
+  ```
+
+- **POST** `/api/v1/auth/login` — Authenticates user credentials and returns a JWT access token.
+
+  **Request Body:**
+  ```json
+  {
+    "email": "mafe@example.com",
+    "password": "Password123"
+  }
+  ```
+
+- **GET** `/api/v1/auth/me` — Returns the profile of the currently authenticated user.
+
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
+
 ### Trips
+> All `/trips` endpoints require a valid JWT token via the `Authorization: Bearer <accessToken>` header and enforce resource ownership per user.
 - **POST** `/api/v1/trips` — Creates a new trip, enriching it with country metadata (ISO code, region, currency), geographic coordinates, hemisphere, and season.
+
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
 
   **Request Body:**
   ```json
@@ -86,6 +117,10 @@ The API will be available at `http://localhost:3333`.
     "endDate": "2027-07-22"
   }
 - **GET** `/api/v1/trips` — Retrieves a paginated list of trips with optional filtering and sorting.
+
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
+
 
   **Query Parameters:**
   - `page` (optional, default: `1`) — Page number.
@@ -99,10 +134,16 @@ The API will be available at `http://localhost:3333`.
 
 - **GET** `/api/v1/trips/:id` — Retrieves details of a specific trip by its UUID.
 
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
+
   **Path Parameters:**
   - `id` — Trip UUID.
 
 - **PATCH** `/api/v1/trips/:id` — Partially updates an existing trip and automatically recalculates geolocation and season when destination, country, or dates are modified.
+
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
 
   **Path Parameters:**
   - `id` — Trip UUID.
@@ -117,6 +158,9 @@ The API will be available at `http://localhost:3333`.
   ```
 
 - **DELETE** `/api/v1/trips/:id` — Deletes an existing trip by its UUID (`204 No Content`).
+
+  **Headers:**
+  - `Authorization: Bearer <accessToken>`
 
   **Path Parameters:**
   - `id` — Trip UUID.
